@@ -18,7 +18,8 @@ Turning on Android's own desktop mode instead
 HyperOS still swaps in its own caption, and desktop mode puts SystemUI's
 `DesktopWallpaperActivity` on the monitor. SystemUI then takes on the monitor's
 configuration (149 dpi), which shrinks the phone's status bar. That test is logged in
-`phone-state/CHANGES.md`.
+`phone-state/CHANGES.md`, which is kept on the developer's PC only (`phone-state/` is not
+in git, because device snapshots may contain private settings).
 
 ## How
 
@@ -110,7 +111,8 @@ tag `MonitorCaption`.
 
 - Restore returns a full-screen-sized window, not the previous size. That is AOSP's
   caption behaviour.
-- The decompiled source this is based on is in `phone-state/system-files/`. A HyperOS
+- The decompiled source this is based on is in `phone-state/system-files/` (on the
+  developer's PC only; Xiaomi's code is not redistributed here). A HyperOS
   update can change these classes; the module then logs that it found nothing and does
   nothing.
 
