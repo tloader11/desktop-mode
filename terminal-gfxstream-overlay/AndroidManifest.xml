@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Static RRO: tells the Linux Terminal app that gfxstream GPU acceleration is supported on this device. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="nl.tflabs.terminal.gfxstream.overlay">
+    <overlay
+        android:targetPackage="com.android.virtualization.terminal"
+        android:targetName="TerminalConfig"
+        android:isStatic="true"
+        android:priority="100" />
+    <application android:hasCode="false" android:label="Terminal gfxstream overlay" />
+</manifest>

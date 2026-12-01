@@ -1,0 +1,32 @@
+// SPDX-License-Identifier: Apache-2.0
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace = 'nl.tflabs.monitorcaption'
+    compileSdk = 36
+
+    defaultConfig {
+        applicationId = 'nl.tflabs.monitorcaption'
+        minSdk = 34
+        targetSdk = 36
+        versionCode = 8
+        versionName = '1.7'
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled = false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    compileOnly project(':stubs')
+}

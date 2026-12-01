@@ -1,0 +1,29 @@
+# Build output and IDE files
+build/
+.gradle/
+.idea/
+*.iml
+local.properties
+
+# Signing keys never go into git
+*.jks
+*.keystore
+
+# Release files made by tools/release.sh
+dist/
+
+# Large or third-party downloads (re-downloadable; kept on the PC only)
+downloads/
+kmod/init_ddk.zip
+
+# Old screenshots/scratch files and device snapshots (may contain private settings)
+archive/
+phone-state/
+*.stackdump
+
+# Xiaomi system binaries pulled from the phone (proprietary, large; kept on the PC only)
+sf-external-modes/**/*.so
+
+# Personal keys (setup-vm.sh reads vm/android_vm.pub)
+vm/guest-config/home/droid/.ssh/
+*.pub

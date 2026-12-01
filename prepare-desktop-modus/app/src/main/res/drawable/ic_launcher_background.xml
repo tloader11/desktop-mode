@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Flat, vivid background with a barely-there top-to-bottom shade. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <gradient android:angle="270" android:startColor="#FF4C6FFF" android:endColor="#FF2F4BEB" />
+</shape>

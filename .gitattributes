@@ -1,0 +1,6 @@
+# Shell scripts and configs run on the phone/VM: always LF, also in a Windows checkout
+* text=auto eol=lf
+*.bat text eol=crlf
+*.ko binary
+*.apk binary
+*.jar binary

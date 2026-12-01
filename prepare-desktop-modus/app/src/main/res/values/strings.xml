@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Desktop Modus</string>
+    <string name="app_title">Desktop Modus</string>
+    <string name="app_subtitle">Run after every re-root</string>
+    <string name="idle_title">Not checked yet</string>
+    <string name="idle_text">Desktop mode and HyperDesktop for the external screen, needed by both Linux options below. Check only reports. Prepare fixes what is wrong and soft-reboots when needed (10 s countdown, cancellable).</string>
+    <string name="check">Check</string>
+    <string name="prepare">Prepare</string>
+    <string name="prepare_reboot">Prepare &amp; reboot</string>
+    <string name="cancel_reboot">Cancel soft reboot</string>
+    <string name="section_linux">Linux environments</string>
+
+    <!-- Linux Terminal card: the text follows the button (Prepare / Start VM / Restart VM) -->
+    <string name="vm_title">Linux Terminal VM</string>
+    <string name="vm_subtitle">Android\'s Linux Terminal app</string>
+    <string name="vm_prepare_intro">Prepare gets the Linux VM ready to run without crashing:</string>
+    <string-array name="vm_prepare_steps">
+        <item>Lets the VM play sound through the phone</item>
+        <item>Keeps enough memory free for the VM</item>
+        <item>Loads a kernel fix that keeps the VM from crashing</item>
+        <item>Gives the VM large memory pages</item>
+        <item>Sets the VM\'s memory to {size}</item>
+    </string-array>
+    <string name="vm_start_text">Starts the Linux VM.</string>
+    <string name="vm_running_text">The Linux VM is running. Restart closes it and starts it fresh; Stop shuts it down.</string>
+    <string name="vm_restart">Restart VM</string>
+    <string name="vm_start">Start VM</string>
+
+    <!-- Debian desktop card: the text follows the button (Prepare / Start) -->
+    <string name="chroot_title">Debian desktop</string>
+    <string name="chroot_subtitle">Full KDE Plasma desktop</string>
+    <string name="chroot_prepare_intro">Prepare sets the phone up for desktop mode first:</string>
+    <string-array name="chroot_prepare_steps">
+        <item>Checks that Zygisk Next and Vector are installed and on</item>
+        <item>Blocks system updates, which could remove root</item>
+        <item>Opens apps fullscreen on the monitor</item>
+        <item>Makes the monitor its own desktop instead of a mirror</item>
+        <item>Turns on HyperDesktop</item>
+        <item>Keeps the phone\'s back and home gestures working while the monitor is connected</item>
+        <item>Installs the bundled Monitor Caption module (window controls and keyboard shortcuts on the monitor)</item>
+        <item>Lets Alt+Tab and Win shortcuts reach Debian instead of HyperDesktop</item>
+        <item>Soft-reboots the phone if needed (10 s countdown, cancellable)</item>
+    </string-array>
+    <string name="chroot_start_text">Starts the Debian desktop, on the monitor if one is connected.</string>
+    <string name="chroot_running_text">The Debian desktop is running. Start chroot brings its window back; Stop shuts it down.</string>
+    <string name="chroot_start">Start chroot</string>
+    <string name="chroot_gpu">GPU acceleration (experimental)</string>
+    <string name="chroot_gpu_text">Draws the desktop and Linux apps on the phone\'s GPU instead of the CPU. Window effects stay on (the window manager blends windows on the CPU, which works more reliably here). Applies the next time the desktop starts.</string>
+    <string name="chroot_missing_text">Debian isn\'t installed on this phone yet.</string>
+    <string name="checking">Checking…</string>
+    <string name="checking_text">Checking whether this is ready…</string>
+    <string name="start">Start</string>
+    <string name="stop">Stop</string>
+
+    <string name="tab_checklist">Checklist</string>
+    <string name="tab_log">Log</string>
+    <string name="checklist_empty">Results appear here when a check or action runs.</string>
+    <string name="log_caption">Command output</string>
+    <string name="copy">Copy</string>
+    <string name="clear">Clear</string>
+
+    <!-- Battery card -->
+    <string name="section_phone">Phone</string>
+    <string name="battery_title">Battery</string>
+
+    <!-- Monitor card -->
+    <string name="monitor_subtitle">External screen</string>
+    <string name="monitor_fullscreen">Open apps fullscreen</string>
+    <string name="monitor_choose">Choose mode</string>
+    <string name="monitor_best">Use best mode</string>
+    <string name="monitor_replug">If the picture doesn\'t change, unplug the cable and plug it back in.</string>
+
+    <!-- Settings -->
+    <string name="settings">Settings</string>
+    <string name="settings_vm_title">Linux VM memory</string>
+    <string name="settings_vm_text">How much of the phone\'s RAM the Linux Terminal VM gets. More helps big Linux apps but leaves less for Android. Takes effect after the Terminal card\'s Prepare.</string>
+    <string name="settings_reserve_title">Free-RAM reserve</string>
+    <string name="settings_reserve_text">RAM Android always keeps free, so the VM\'s memory can be locked in place without crashing. A larger reserve is safer for big VMs; a smaller one leaves more for apps.</string>
+    <string name="settings_charge_title">Limit charging to 80%</string>
+    <string name="settings_charge_text">Stops charging at 80% to make the battery last longer, also with wireless charging. Plugged in at a desk, the phone then runs from the charger. A reboot clears it; the app sets it again when it opens (after a re-root) and after a soft reboot.</string>
+    <string name="settings_auto_title">Check when the app opens</string>
+    <string name="settings_monitor_title">External display</string>
+    <string name="settings_monitor_applied">The phone is patched for the monitor: a fixed resolution if you chose one, apps open as windows, stock title bars to move, maximize and close them (Monitor Caption module, which also hides the status bar there), and MIUI Home\'s monitor desktop off (keeps the phone gestures working). Restore stock undoes all of that.</string>
+    <string name="settings_monitor_stock">Restored to stock: the monitor works as HyperOS ships it, and Prepare leaves it that way. Re-apply puts the patches back.</string>
+    <string name="settings_monitor_restore">Restore stock</string>
+    <string name="settings_monitor_radius_title">Window corners on the monitor</string>
+    <string name="settings_monitor_radius_text">HyperOS rounds floating windows a lot, which crowds the close button. Applies to windows as they open or change (Monitor Caption module).</string>
+    <string name="settings_monitor_reapply">Re-apply</string>
+    <string name="settings_auto_text">Runs the desktop check each time you open the app. When off, the cards still check quietly in the background.</string>
+
+    <!-- Quick Settings tiles, shortcuts, notification -->
+    <string name="tile_chroot">Debian desktop</string>
+    <string name="tile_vm">Linux VM</string>
+    <string name="shortcut_chroot_short">Start chroot</string>
+    <string name="shortcut_chroot_long">Start the Debian desktop</string>
+    <string name="shortcut_vm_short">Start VM</string>
+    <string name="shortcut_vm_long">Start the Linux VM</string>
+    <string name="notif_channel_running">Linux running</string>
+    <string name="open">Open</string>
+</resources>

@@ -1,0 +1,13 @@
+#!/bin/sh
+# SPDX-License-Identifier: Apache-2.0
+# Touch (write) nearly all free guest RAM once at boot, so the Android host pins every page of
+# the VM while host memory is still free. Late first-touch pins can fail (-ENOMEM in
+# pin_user_pages_fast) and crash the whole VM. Pins stay until the VM exits.
+avail_kb=$(awk "/MemAvailable/{print \$2}" /proc/meminfo)
+mb=$(( avail_kb / 1024 - 128 ))
+[ "$mb" -gt 64 ] || exit 0
+d=/run/pretouch
+mkdir -p $d && mount -t tmpfs -o size=${mb}m pretouch $d || exit 1
+dd if=/dev/zero of=$d/fill bs=1M count=$mb status=none
+echo "pretouch-ram: touched $(du -m $d/fill | cut -f1) MB"
+rm -f $d/fill; umount $d; rmdir $d

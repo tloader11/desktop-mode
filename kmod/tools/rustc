@@ -1,0 +1,10 @@
+#!/bin/sh
+# Fake rustc: only answers Kconfig's version probes so that CONFIG_RUST and
+# friends evaluate exactly like the Google CI build (rustc 1.91.1, LLVM 22).
+# It cannot compile anything; our module is pure C.
+case "$*" in
+  *"--print sysroot"*) echo "${FAKE_RUST_SYSROOT:-/work/fakerust/sysroot}"; exit 0;;
+  *"--version --verbose"*|*"-vV"*) echo "rustc 1.91.1-dev (ed61e7d7e 2025-11-07) (Android Rust Toolchain version 15551131-linux-x86)"; echo "LLVM version: 22.0.1"; exit 0;;
+  *"--version"*) echo "rustc 1.91.1-dev (ed61e7d7e 2025-11-07) (Android Rust Toolchain version 15551131-linux-x86)"; exit 0;;
+esac
+echo "fake rustc: refusing to compile: $*" >&2; exit 1

@@ -1,0 +1,72 @@
+// SPDX-License-Identifier: Apache-2.0
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace = 'nl.tflabs.prepare_desktop_modus'
+    compileSdk = 36
+
+    defaultConfig {
+        applicationId = 'nl.tflabs.prepare_desktop_modus'
+        minSdk = 31
+        targetSdk = 36
+        versionCode = 2
+        versionName = '2.0'
+    }
+
+    // Bundle the chroot control script straight from the repo's chroot/ folder (single source),
+    // and the Monitor Caption module APK (built from ../monitor-caption, see bundleMonitorCaption).
+    sourceSets {
+        main {
+            assets.srcDirs += ['../../chroot', layout.buildDirectory.dir('generated/captionAssets'),
+                               layout.buildDirectory.dir('generated/termuxVaAssets')]
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+}
+
+// Builds the Monitor Caption module (included build ../monitor-caption) and puts its APK in the
+// app's assets as monitor-caption.apk; Prepare installs it when it is missing or older.
+def captionAssets = layout.buildDirectory.dir('generated/captionAssets')
+def bundleMonitorCaption = tasks.register('bundleMonitorCaption', Copy) {
+    dependsOn gradle.includedBuild('monitor-caption').task(':module:assembleDebug')
+    from(rootProject.file('../monitor-caption/module/build/outputs/apk/debug/module-debug.apk')) {
+        rename { 'monitor-caption.apk' }
+    }
+    into(captionAssets)
+}
+tasks.named('preBuild') { dependsOn bundleMonitorCaption }
+
+// termux-va 0.1.0 (github.com/lfdevs/termux-va, GPL-3.0): the Android-side MediaCodec daemon for
+// Mesa's termuxva VA-API driver in the chroot. Its two binaries, unpacked from the release .deb into
+// downloads/termux-va/bin (see NOTES.md), go into the app's assets; debian-chroot.sh runs the daemon
+// with Debian. Missing binaries only leave hardware video decoding through VA-API off.
+def termuxVaAssets = layout.buildDirectory.dir('generated/termuxVaAssets')
+def termuxVaSha256 = [
+        'termux-va': '927f92a0ac77b7b96e5e9f28b19f6bc1665ea536cc6cc62d734e4a8e675bd944',
+        'tva-probe': '6bce8c6cbfeadf9eba7a6a4f21494f9be97c570c35c8c386072951922c28f28b',
+]
+def bundleTermuxVa = tasks.register('bundleTermuxVa', Copy) {
+    def src = rootProject.file('../downloads/termux-va/bin')
+    from(src) { include termuxVaSha256.keySet() }
+    // termux-va is GPL-3.0: its license travels with the binaries (third_party/termux-va/README.md).
+    from(rootProject.file('../third_party/termux-va/LICENSE')) { rename { 'termux-va-LICENSE.txt' } }
+    into(termuxVaAssets)
+    doFirst {
+        termuxVaSha256.each { name, sum ->
+            def f = new File(src, name)
+            if (!f.exists()) {
+                logger.warn("termux-va: ${f} missing, not bundled")
+                return
+            }
+            def actual = java.security.MessageDigest.getInstance('SHA-256').digest(f.bytes).encodeHex().toString()
+            if (actual != sum) throw new GradleException("termux-va: checksum mismatch for ${f}")
+        }
+    }
+}
+tasks.named('preBuild') { dependsOn bundleTermuxVa }

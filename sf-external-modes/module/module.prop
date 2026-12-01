@@ -1,0 +1,6 @@
+id=sf_external_modes
+name=External display resolution unlock
+version=1.0
+versionCode=1
+author=tflabs
+description=Bind-mounts a patched HyperOS libsurfaceflinger.so without Xiaomi's checks that block resolution changes on an external display. Takes effect after a soft reboot. Only for the exact build it was made from (checked).

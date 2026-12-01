@@ -1,0 +1,13 @@
+allow crosvm_vu_snd permission_service service_manager find
+allow crosvm_vu_snd audio_service service_manager find
+allow crosvm_vu_snd mediametrics_service service_manager find
+allow crosvm_vu_snd vendor_audio_prop file { read open getattr map }
+allow crosvm_vu_snd vendor_default_prop file { read open getattr map }
+allow crosvm_vu_fs vendor_default_prop file { read open getattr map }
+allow crosvm_vu_snd audioserver memfd_file { read write getattr map }
+allow system_server crosvm_vu_snd binder { call transfer }
+allow crosvm_vu_snd system_server binder { call transfer }
+allow audioserver crosvm_vu_snd binder { call transfer }
+allow crosvm_vu_snd audioserver binder { call transfer }
+allow crosvm_vu_snd mediametrics binder { call transfer }
+allow crosvm_vu_snd batterystats_service service_manager find

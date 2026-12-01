@@ -1,0 +1,6 @@
+id=terminal_gfxstream
+name=Linux Terminal gfxstream enabler
+version=1.0
+versionCode=1
+author=tflabs
+description=Static RRO on /product/overlay that sets the Linux Terminal app's bool/gfxstream_supported=true, so its VM can use gfxstream (Vulkan) GPU acceleration.

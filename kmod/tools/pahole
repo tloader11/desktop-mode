@@ -1,0 +1,6 @@
+#!/bin/sh
+# Fake pahole: reports v1.31 like the CI build so PAHOLE_VERSION/DEBUG_INFO_BTF
+# stay set (struct module layout depends on CONFIG_DEBUG_INFO_BTF_MODULES).
+# BTF for out-of-tree modules is skipped anyway (no vmlinux present).
+case "$*" in *--version*) echo "v1.31"; exit 0;; esac
+echo "fake pahole: refusing: $*" >&2; exit 1

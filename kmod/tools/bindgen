@@ -1,0 +1,7 @@
+#!/bin/sh
+# Fake bindgen: version probes only (see rustc).
+case "$*" in
+  *--version*) echo "bindgen 0.72.1"; exit 0;;
+  *rust_is_available_bindgen_libclang.h*) echo "$1:2:9: warning: clang version 22.0.1 [-W#pragma-messages], err: false" >&2; exit 0;;
+esac
+echo "fake bindgen: refusing: $*" >&2; exit 1

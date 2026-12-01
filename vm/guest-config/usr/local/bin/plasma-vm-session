@@ -1,0 +1,15 @@
+#!/bin/sh
+# SPDX-License-Identifier: Apache-2.0
+# Starts KDE Plasma (Wayland, kwin on DRM) on the Linux Terminal VM display, in place of weston.
+# kwin needs the logind session that owns seat0 (the one weston used); wait for it, then join it.
+for i in $(seq 1 30); do
+  sid=$(loginctl list-sessions --no-legend 2>/dev/null | awk -v u="$(id -u)" '$2==u && $4=="seat0" {print $1; exit}')
+  [ -n "$sid" ] && break
+  sleep 1
+done
+[ -n "$sid" ] || { echo "plasma-vm-session: no seat0 session for $(id -un)" >&2; exit 1; }
+export XDG_SESSION_ID="$sid" XDG_SEAT=seat0 XDG_VTNR="$(loginctl show-session "$sid" -p VTNr --value)"
+export KWIN_COMPOSE=Q
+export XDG_SESSION_TYPE=wayland XDG_SESSION_CLASS=user XDG_CURRENT_DESKTOP=KDE KDE_FULL_SESSION=true
+echo "plasma-vm-session: starting Plasma in session $sid (VT $XDG_VTNR)"
+exec /usr/bin/startplasma-wayland

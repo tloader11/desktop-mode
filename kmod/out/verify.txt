@@ -1,0 +1,44 @@
+== vermagic
+ours: 6.18.21-android17-5-g73d8f0bd19e0-ab16191870-4k SMP preempt mod_unload modversions aarch64
+ref : 6.18.21-android17-5-g73d8f0bd19e0-ab16191870-4k SMP preempt mod_unload modversions aarch64
+vermagic: IDENTICAL
+== .gnu.linkonce.this_module (struct module) size
+ours: 000680  ref: 000680
+struct module size: IDENTICAL
+== imported symbols vs Module.symvers
+  ___ratelimit                     OK   0x00d6a487 vmlinux EXPORT_SYMBOL
+  _printk                          OK   0x16b5b21d vmlinux EXPORT_SYMBOL
+  _raw_spin_lock_irqsave           OK   0xaa615763 vmlinux EXPORT_SYMBOL
+  _raw_spin_unlock_irqrestore      OK   0x582af1c8 vmlinux EXPORT_SYMBOL
+  ktime_get_mono_fast_ns           OK   0xf018baf9 vmlinux EXPORT_SYMBOL_GPL
+  param_ops_bool                   OK   0xae2dbea2 vmlinux EXPORT_SYMBOL
+  param_ops_uint                   OK   0xae2dbea2 vmlinux EXPORT_SYMBOL
+  param_ops_ulong                  OK   0xae2dbea2 vmlinux EXPORT_SYMBOL
+  register_kretprobe               OK   0x710472dd vmlinux EXPORT_SYMBOL_GPL
+  strncmp                          OK   0xd6761c95 vmlinux EXPORT_SYMBOL
+  unregister_kretprobe             OK   0x95fbdc3e vmlinux EXPORT_SYMBOL_GPL
+== modversion CRCs: ours vs Module.symvers vs reference module
+  ___ratelimit                     0x00d6a487  OK
+  _printk                          0x16b5b21d  OK, ==ref
+  _raw_spin_lock_irqsave           0xaa615763  OK, ==ref
+  _raw_spin_unlock_irqrestore      0x582af1c8  OK, ==ref
+  ktime_get_mono_fast_ns           0xf018baf9  OK
+  module_layout                    0x60801db3  OK, ==ref
+  param_ops_bool                   0xae2dbea2  OK
+  param_ops_uint                   0xae2dbea2  OK, ==ref
+  param_ops_ulong                  0xae2dbea2  OK
+  register_kretprobe               0x710472dd  OK
+  strncmp                          0xd6761c95  OK
+  unregister_kretprobe             0x95fbdc3e  OK
+== modinfo
+license:        GPL
+description:    Retry transient -ENOMEM from long-term GUP CMA migration for crosvm vCPUs
+name:           gup_retry
+depends:        
+vermagic:       6.18.21-android17-5-g73d8f0bd19e0-ab16191870-4k SMP preempt mod_unload modversions aarch64
+parm:           giveups:ulong
+parm:           rewrites:ulong
+parm:           max_ms:uint
+parm:           max_retries:uint
+parm:           enable:bool
+VERIFY: PASS

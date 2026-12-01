@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Long-press the app icon: start the Debian desktop or the Linux VM straight away. -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="start_chroot"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_chroot"
+        android:shortcutShortLabel="@string/shortcut_chroot_short"
+        android:shortcutLongLabel="@string/shortcut_chroot_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="nl.tflabs.prepare_desktop_modus"
+            android:targetClass="nl.tflabs.prepare_desktop_modus.MainActivity">
+            <extra android:name="nl.tflabs.prepare_desktop_modus.ACTION" android:value="start_chroot" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:shortcutId="start_vm"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_vm"
+        android:shortcutShortLabel="@string/shortcut_vm_short"
+        android:shortcutLongLabel="@string/shortcut_vm_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="nl.tflabs.prepare_desktop_modus"
+            android:targetClass="nl.tflabs.prepare_desktop_modus.MainActivity">
+            <extra android:name="nl.tflabs.prepare_desktop_modus.ACTION" android:value="start_vm" />
+        </intent>
+    </shortcut>
+</shortcuts>

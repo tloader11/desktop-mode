@@ -1,0 +1,12 @@
+[Unit]
+Description=KDE Plasma on the Linux Terminal VM display (replaces weston)
+# Fallback to weston: systemctl --user disable --now plasma-vm; systemctl --user unmask weston.socket weston.service
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/plasma-vm-session
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

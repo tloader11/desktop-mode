@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Themed-icon version of icon 7: terminal box at lower opacity, penguin solid, beak cut out. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <group android:pivotX="54" android:pivotY="54" android:scaleX="0.6667" android:scaleY="0.6667">
+        <path android:fillColor="#66FFFFFF" android:fillType="evenOdd"
+            android:pathData="M46,24h36a8,8 0 0,1 8,8v14a8,8 0 0,1 -8,8h-36a8,8 0 0,1 -8,-8v-14a8,8 0 0,1 8,-8z
+                M63.498,30.387L72.235,38.5L63.498,46.613A2.2,2.2 0 0,1 60.502,43.387L65.765,38.5L60.502,33.613A2.2,2.2 0 0,1 63.498,30.387z
+                M73,42.8h10a2.2,2.2 0 0,1 0,4.4h-10a2.2,2.2 0 0,1 0,-4.4z" />
+        <group android:translateX="-2.3" android:translateY="19.7" android:scaleX="0.82" android:scaleY="0.82">
+            <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd"
+                android:pathData="M36,49a18,18 0 0,1 36,0V69a8,8 0 0,1 -8,8H44a8,8 0 0,1 -8,-8z
+                    M44.3,48a3.2,3.2 0 1,0 6.4,0a3.2,3.2 0 1,0 -6.4,0z
+                    M57.3,48a3.2,3.2 0 1,0 6.4,0a3.2,3.2 0 1,0 -6.4,0z
+                    M49.5,53.5h9a1.5,1.5 0 0,1 1.2,2.4l-4.5,5.2a1.5,1.5 0 0,1 -2.4,0l-4.5,-5.2a1.5,1.5 0 0,1 1.2,-2.4z" />
+        </group>
+    </group>
+</vector>

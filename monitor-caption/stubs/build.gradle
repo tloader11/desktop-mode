@@ -1,0 +1,9 @@
+// SPDX-License-Identifier: Apache-2.0
+// Compile-time stand-ins for the classic Xposed API (provided by Vector at runtime).
+plugins {
+    id 'java-library'
+}
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}

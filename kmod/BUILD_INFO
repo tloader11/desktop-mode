@@ -1,0 +1,1131 @@
+{
+    "attempt_id": 1,
+    "best_target_priority": 1,
+    "bid": "16191870",
+    "branch": "aosp_kernel-common-android17-6.18-2026-06",
+    "branch_priority": 1,
+    "build_configs": {},
+    "build_type": "submitted",
+    "device_dir": "/mnt/disks/build-disk/src/android/common-android17-6.18-2026-06",
+    "docker_image": "us-docker.pkg.dev/android-build-fleet-docker/android-build-docker-2404/buildbot-docker-image-2404@sha256:fa18c78d3fb21c25313f2d748195b3fbfbee9829e110d99cefca2b06cbaf237e",
+    "enable_docker": true,
+    "git-pull": null,
+    "git-server": "https://android.googlesource.com",
+    "hostname": "r-047f87dac482adcc-0n5d",
+    "inc-build": false,
+    "java-version": "",
+    "last_logfile": null,
+    "out_dir": "/mnt/disks/build-disk/src/android/common-android17-6.18-2026-06/out",
+    "parsed_manifest": {
+        "parsedDefault": {
+            "remote": "aosp",
+            "revision": "main-kernel-2026",
+            "syncJ": "4"
+        },
+        "projects": [
+            {
+                "groups": [
+                    "ddk"
+                ],
+                "linkFiles": [
+                    {
+                        "dest": "tools/bazel",
+                        "src": "kleaf/bazel.sh"
+                    },
+                    {
+                        "dest": "MODULE.bazel",
+                        "src": "kleaf/bzlmod/bazel.MODULE.bazel"
+                    }
+                ],
+                "name": "kernel/build",
+                "path": "build/kernel",
+                "remote": {
+                    "fetch": "https://android.googlesource.com/",
+                    "name": "aosp",
+                    "review": "https://android.googlesource.com/"
+                },
+                "revision": "bf78447c9576788f371ca4f89d49f74f66f937c2"
+            },
+            {
+                "destBranch": "android17-6.18-2026-06",
+                "name": "kernel/common",
+                "path": "common",
+                "remote": {
+                    "fetch": "https://android.googlesource.com/",
+                    "name": "aosp",
+                    "review": "https://android.googlesource.com/"
+                },
+                "revision": "73d8f0bd19e0c36dd78e50f6a9ed4d42a91b49fe",
+                "upstream": "android17-6.18-2026-06"
+            },
+            {
+                "destBranch": "android17-6.18",
+                "name": "kernel/common-modules/wonder",
+                "path": "common-modules/wonder",
+                "remote": {
+                    "fetch": "https://android.googlesource.com/",
+                    "name": "aosp",
+                    "review": "https://android.googlesource.com/"
+                },
+                "revision": "a65d973890da3140cda12b1a3c7e64bebc702d1b",
+                "upstream": "android17-6.18"
+            },
+            {
+                "name": "kernel/common-modules/trusty",
+                "path": "common-modules/trusty",
+                "remote": {
+                    "fetch": "https://android.googlesource.com/",
+                    "name": "aosp",
+                    "review": "https://android.googlesource.com/"
+                },
+                "revision": "f02f025a3bb78186927c184981a30d88106135c8"
+            },
+            {
+                "name": "platform/external/virtio-media",
+                "path": "common-modules/virtio-media",
+                "remote": {
+                    "fetch": "https://android.googlesource.com/",
+                    "name": "aosp",
+                    "review": "https://android.googlesource.com/"
+                },
+                "revision": "c8d880c2ac0aa5bbf309cf64d61d3852f99e2b25"
+            },
+            {
+                "destBranch": "android17-6.18",
+                "name": "kernel/common-modules/virtual-device",
+                "path": "common-modules/virtual-device",
+                "remote": {
+                    "fetch": "https://android.googlesource.com/",
+                    "name": "aosp",
+                    "review": "https://android.googlesource.com/"
+                },
+                "revision": "6c4ec5627a4fe7f8ffe53e5fb53c4fcf4793e86e",
+                "upstream": "android17-6.18"
+            },
+            {
+                "destBranch": "android17-6.18-gs101",
+                "name": "kernel/devices/google/raviole",
+                "path": "devices/google/raviole",
+                "remote": {
+                    "fetch": "https://android.googlesource.com/",
+                    "name": "aosp",
+                    "review": "https://android.googlesource.com/"
+                },
+                "revision": "a40488880d90f354ea095fcc0547a391e8cc0998",
+                "upstream": "android17-6.18-gs101"
+            },
+            {
+                "cloneDepth": "1",
+                "groups": [
+                    "ddk"
+                ],
+                "name": "platform/prebuilts/clang/host/linux-x86",
+                "path": "prebuilts/clang/host/linux-x86",
+                "remote": {
+                    "fetch": "https://android.googlesource.com/",
+                    "name": "aosp",
+                    "review": "https://android.googlesource.com/"
+                },
+                "revision": "663361308e09e4dc3c3b9c5f97c19f9c61e8a0ac"
+            },
+            {
+                "cloneDepth": "1",
+                "groups": [
+                    "ddk"
+                ],
+                "name": "platform/prebuilts/gcc/linux-x86/host/x86_64-linux-glibc2.17-4.8",
+                "path": "prebuilts/gcc/linux-x86/host/x86_64-linux-glibc2.17-4.8",
+                "remote": {
+                    "fetch": "https://android.googlesource.com/",
+                    "name": "aosp",
+                    "review": "https://android.googlesource.com/"
+                },
+                "revision": "b1d5a0acb5df6aed7db41faedd5ff06496df6141"
+            },
+            {
+                "cloneDepth": "1",
+                "groups": [
+                    "ddk"
+                ],
+                "name": "platform/prebuilts/build-tools",
+                "path": "prebuilts/build-tools",
+                "remote": {
+                    "fetch": "https://android.googlesource.com/",
+                    "name": "aosp",
+                    "review": "https://android.googlesource.com/"
+                },
+                "revision": "e25d4821f50af3f6e0b87d7751dfd27037445fe5"
+            },
+            {
+                "cloneDepth": "1",
+                "groups": [
+                    "ddk"
+                ],
+                "name": "platform/prebuilts/clang-tools",
+                "path": "prebuilts/clang-tools",
+                "remote": {
+                    "fetch": "https://android.googlesource.com/",
+                    "name": "aosp",
+                    "review": "https://android.googlesource.com/"
+                },
+                "revision": "4155cb466dcd9b53c6f873829c53aa6f905449dd"
+            },
+            {
+                "cloneDepth": "1",
+                "groups": [
+                    "ddk"
+                ],
+                "name": "kernel/prebuilts/build-tools",
+                "path": "prebuilts/kernel-build-tools",
+                "remote": {
+                    "fetch": "https://android.googlesource.com/",
+                    "name": "aosp",
+                    "review": "https://android.googlesource.com/"
+                },
+                "revision": "484fbc79adb06e140839221736e08bd5939db17e"
+            },
+            {
+                "cloneDepth": "1",
+                "groups": [
+                    "ddk"
+                ],
+                "name": "platform/prebuilts/rust-toolchain/linux-x86",
+                "path": "prebuilts/rust-toolchain/linux-x86",
+                "remote": {
+                    "fetch": "https://android.googlesource.com/",
+                    "name": "aosp",
+                    "review": "https://android.googlesource.com/"
+                },
+                "revision": "a04f70c5179f23eff11c58cb480acee4afb1334b"
+            },
+            {
+                "cloneDepth": "1",
+                "groups": [
+                    "ddk"
+                ],
+                "name": "toolchain/prebuilts/ndk/r27",
+                "path": "prebuilts/ndk-r27",
+                "remote": {
+                    "fetch": "https://android.googlesource.com/",
+                    "name": "aosp",
+                    "review": "https://android.googlesource.com/"
+                },
+                "revision": "86613fbdf16e5d1528ea2015d8ee00c29cc747ae"
+            },
+            {
+                "cloneDepth": "1",
+                "name": "platform/prebuilts/jdk/jdk11",
+                "path": "prebuilts/jdk/jdk11",
+                "remote": {
+                    "fetch": "https://android.googlesource.com/",
+                    "name": "aosp",
+                    "review": "https://android.googlesource.com/"
+                },
+                "revision": "b43dc974b874d58e939c51c774276d3ed173e4e1"
+            },
+            {
+                "name": "platform/external/libcap-ng",
+                "path": "external/libcap-ng",
+                "remote": {
+                    "fetch": "https://android.googlesource.com/",
+                    "name": "aosp",
+                    "review": "https://android.googlesource.com/"
+                },
+                "revision": "1ee5524f0bfcbbf9c6e4bc7c6aa2181e902f5d79"
+            },
+            {
+                "name": "platform/external/libcap",
+                "path": "external/libcap",
+                "remote": {
+                    "fetch": "https://android.googlesource.com/",
+                    "name": "aosp",
+                    "review": "https://android.googlesource.com/"
+                },
+                "revision": "6c0cfcad103ffa9fa0feb570644ac925b7ae944c"
+            },
+            {
+                "name": "platform/external/ltp",
+                "path": "test/ltp",
+                "remote": {
+                    "fetch": "https://android.googlesource.com/",
+                    "name": "aosp",
+                    "review": "https://android.googlesource.com/"
+                },
+                "revision": "d2b476ccef156479e0077c1f3b4503b6be46e9ba"
+            },
+            {
+                "groups": [
+                    "ddk-external"
+                ],
+                "name": "platform/external/bazel-contrib-bazel_features",
+                "path": "external/bazel-contrib-bazel_features",
+                "remote": {
+                    "fetch": "https://android.googlesource.com/",
+                    "name": "aosp",
+                    "review": "https://android.googlesource.com/"
+                },
+                "revision": "b0305957ee55fc3c2401ec3f2fe476276e350904"
+            },
+            {
+                "groups": [
+                    "ddk-external"
+                ],
+                "name": "platform/external/bazel-contrib-rules_devicetree",
+                "path": "external/bazel-contrib-rules_devicetree",
+                "remote": {
+                    "fetch": "https://android.googlesource.com/",
+                    "name": "aosp",
+                    "review": "https://android.googlesource.com/"
+                },
+                "revision": "1664374016a47b392b1a16df5d460479975c3998"
+            },
+            {
+                "groups": [
+                    "ddk-external"
+                ],
+                "name": "platform/external/bazel-contrib-supply-chain",
+                "path": "external/bazel-contrib-supply-chain",
+                "remote": {
+                    "fetch": "https://android.googlesource.com/",
+                    "name": "aosp",
+                    "review": "https://android.googlesource.com/"
+                },
+                "revision": "23bc331c0a9874dad8a49bcf4fc518613f64c3e1"
+            },
+            {
+                "groups": [
+                    "ddk-external"
+                ],
+                "name": "platform/external/bazel-skylib",
+                "path": "external/bazel-skylib",
+                "remote": {
+                    "fetch": "https://android.googlesource.com/",
+                    "name": "aosp",
+                    "review": "https://android.googlesource.com/"
+                },
+                "revision": "dd13671f0fd8fb53f513e03d56e037a0d88a114f"
+            },
+            {
+                "groups": [
+                    "ddk-external"
+                ],
+                "name": "platform/external/bazelbuild-bazel-central-registry",
+                "path": "external/bazelbuild-bazel-central-registry",
+                "remote": {
+                    "fetch": "https://android.googlesource.com/",
+                    "name": "aosp",
+                    "review": "https://android.googlesource.com/"
+                },
+                "revision": "37c7fdc1ef273e518f1ded9495c5fc3afc2dabe9"
+            },
+            {
+                "groups": [
+                    "ddk-external"
+                ],
+                "name": "platform/external/bazelbuild-platforms",
+                "path": "external/bazelbuild-platforms",
+                "remote": {
+                    "fetch": "https://android.googlesource.com/",
+                    "name": "aosp",
+                    "review": "https://android.googlesource.com/"
+                },
+                "revision": "3898a9b2e50a74bfb160dc4f0bf1272ec069ec4a"
+            },
+            {
+                "groups": [
+                    "ddk-external"
+                ],
+                "name": "platform/external/bazelbuild-rules_cc",
+                "path": "external/bazelbuild-rules_cc",
+                "remote": {
+                    "fetch": "https://android.googlesource.com/",
+                    "name": "aosp",
+                    "review": "https://android.googlesource.com/"
+                },
+                "revision": "404dee97d87af768861d6132d50ff2d05764a330"
+            },
+            {
+                "groups": [
+                    "ddk-external"
+                ],
+                "name": "platform/external/bazelbuild-rules_license",
+                "path": "external/bazelbuild-rules_license",
+                "remote": {
+                    "fetch": "https://android.googlesource.com/",
+                    "name": "aosp",
+                    "review": "https://android.googlesource.com/"
+                },
+                "revision": "299fc8d0c4b73b8b02a13e85bb147a1cc68d54e2"
+            },
+            {
+                "groups": [
+                    "ddk-external"
+                ],
+                "name": "platform/external/bazelbuild-rules_pkg",
+                "path": "external/bazelbuild-rules_pkg",
+                "remote": {
+                    "fetch": "https://android.googlesource.com/",
+                    "name": "aosp",
+                    "review": "https://android.googlesource.com/"
+                },
+                "revision": "dfa24037af2af74ccbe49c71239bf3e1f57e165c"
+            },
+            {
+                "groups": [
+                    "ddk-external"
+                ],
+                "name": "platform/external/bazelbuild-rules_python",
+                "path": "external/bazelbuild-rules_python",
+                "remote": {
+                    "fetch": "https://android.googlesource.com/",
+                    "name": "aosp",
+                    "review": "https://android.googlesource.com/"
+                },
+                "revision": "69d171976d1e64086fc4eaedea0742acf2b431ac"
+            },
+            {
+                "groups": [
+                    "ddk-external"
+                ],
+                "name": "platform/external/bazelbuild-rules_rust",
+                "path": "external/bazelbuild-rules_rust",
+                "remote": {
+                    "fetch": "https://android.googlesource.com/",
+                    "name": "aosp",
+                    "review": "https://android.googlesource.com/"
+                },
+                "revision": "4d485a2924e0fe6d4f6e476fbab76b5dd6d70428"
+            },
+            {
+                "groups": [
+                    "ddk-external"
+                ],
+                "name": "platform/external/bazelbuild-rules_shell",
+                "path": "external/bazelbuild-rules_shell",
+                "remote": {
+                    "fetch": "https://android.googlesource.com/",
+                    "name": "aosp",
+                    "review": "https://android.googlesource.com/"
+                },
+                "revision": "c4e9ac5cc4bcaf43c98deade100a1ab2651ead35"
+            },
+            {
+                "groups": [
+                    "ddk-external"
+                ],
+                "name": "platform/external/python/absl-py",
+                "path": "external/python/absl-py",
+                "remote": {
+                    "fetch": "https://android.googlesource.com/",
+                    "name": "aosp",
+                    "review": "https://android.googlesource.com/"
+                },
+                "revision": "a63f315f9cc96721e6b78e2ca93a562d9ee913a3"
+            },
+            {
+                "groups": [
+                    "ddk"
+                ],
+                "name": "platform/external/argp-standalone",
+                "path": "external/argp-standalone",
+                "remote": {
+                    "fetch": "https://android.googlesource.com/",
+                    "name": "aosp",
+                    "review": "https://android.googlesource.com/"
+                },
+                "revision": "29ae3b2a652d911463989a0274581553ae210bec"
+            },
+            {
+                "groups": [
+                    "ddk"
+                ],
+                "name": "platform/external/avb",
+                "path": "external/avb",
+                "remote": {
+                    "fetch": "https://android.googlesource.com/",
+                    "name": "aosp",
+                    "review": "https://android.googlesource.com/"
+                },
+                "revision": "514f55780226bd2832b13442e7d59966153c1283"
+            },
+            {
+                "groups": [
+                    "ddk"
+                ],
+                "name": "platform/external/dtc",
+                "path": "external/dtc",
+                "remote": {
+                    "fetch": "https://android.googlesource.com/",
+                    "name": "aosp",
+                    "review": "https://android.googlesource.com/"
+                },
+                "revision": "b1b38550eb3c0df409295aa93560356e12c7fb7d"
+            },
+            {
+                "groups": [
+                    "ddk"
+                ],
+                "name": "platform/external/dwarves",
+                "path": "external/dwarves",
+                "remote": {
+                    "fetch": "https://android.googlesource.com/",
+                    "name": "aosp",
+                    "review": "https://android.googlesource.com/"
+                },
+                "revision": "d884153887ce06fec729061016f7a0b412f08fc6"
+            },
+            {
+                "groups": [
+                    "ddk"
+                ],
+                "name": "platform/external/kmod",
+                "path": "external/kmod",
+                "remote": {
+                    "fetch": "https://android.googlesource.com/",
+                    "name": "aosp",
+                    "review": "https://android.googlesource.com/"
+                },
+                "revision": "720e028e1c864ccfb61b2befad2c38f3f511cf86"
+            },
+            {
+                "groups": [
+                    "ddk"
+                ],
+                "name": "platform/external/lz4",
+                "path": "external/lz4",
+                "remote": {
+                    "fetch": "https://android.googlesource.com/",
+                    "name": "aosp",
+                    "review": "https://android.googlesource.com/"
+                },
+                "revision": "1370096b77602666f8e1f2550aaa489b6867939a"
+            },
+            {
+                "groups": [
+                    "ddk"
+                ],
+                "name": "platform/external/obstack",
+                "path": "external/obstack",
+                "remote": {
+                    "fetch": "https://android.googlesource.com/",
+                    "name": "aosp",
+                    "review": "https://android.googlesource.com/"
+                },
+                "revision": "d4e6bd505ba5868e89d00cf1613f1629e31c15cb"
+            },
+            {
+                "groups": [
+                    "ddk"
+                ],
+                "name": "platform/external/pigz",
+                "path": "external/pigz",
+                "remote": {
+                    "fetch": "https://android.googlesource.com/",
+                    "name": "aosp",
+                    "review": "https://android.googlesource.com/"
+                },
+                "revision": "9bc9fa17d499ddde88b77820f6d063e16c0cdd42"
+            },
+            {
+                "groups": [
+                    "ddk"
+                ],
+                "name": "platform/external/toybox",
+                "path": "external/toybox",
+                "remote": {
+                    "fetch": "https://android.googlesource.com/",
+                    "name": "aosp",
+                    "review": "https://android.googlesource.com/"
+                },
+                "revision": "7c1c6410fe50cd5b5b1c1d4690a43b15ad80df86"
+            },
+            {
+                "groups": [
+                    "ddk"
+                ],
+                "name": "platform/external/zlib",
+                "path": "external/zlib",
+                "remote": {
+                    "fetch": "https://android.googlesource.com/",
+                    "name": "aosp",
+                    "review": "https://android.googlesource.com/"
+                },
+                "revision": "ba77121a327c13eb7a446cde5997df1453a87355"
+            },
+            {
+                "groups": [
+                    "ddk"
+                ],
+                "name": "platform/external/zopfli",
+                "path": "external/zopfli",
+                "remote": {
+                    "fetch": "https://android.googlesource.com/",
+                    "name": "aosp",
+                    "review": "https://android.googlesource.com/"
+                },
+                "revision": "a2eb9ba9578db4a4a0c86234483f13d9cd3ce93b"
+            },
+            {
+                "groups": [
+                    "ddk"
+                ],
+                "name": "platform/external/zstd",
+                "path": "external/zstd",
+                "remote": {
+                    "fetch": "https://android.googlesource.com/",
+                    "name": "aosp",
+                    "review": "https://android.googlesource.com/"
+                },
+                "revision": "b000196fb5a7988dd038b4b856ab6be0f91c1f9e"
+            },
+            {
+                "destBranch": "gbl-android17",
+                "name": "platform/bootable/libbootloader",
+                "path": "bootable/libbootloader",
+                "remote": {
+                    "fetch": "https://android.googlesource.com/",
+                    "name": "aosp",
+                    "review": "https://android.googlesource.com/"
+                },
+                "revision": "2bc6eaf6d4ee36ce3872f1df6f241297250fe3cc",
+                "upstream": "gbl-android17"
+            },
+            {
+                "name": "platform/external/arm-trusted-firmware",
+                "path": "external/arm-trusted-firmware",
+                "remote": {
+                    "fetch": "https://android.googlesource.com/",
+                    "name": "aosp",
+                    "review": "https://android.googlesource.com/"
+                },
+                "revision": "927547008fb6ce6b61d3a9820f102089d391aff2"
+            },
+            {
+                "name": "platform/external/boringssl",
+                "path": "external/boringssl",
+                "remote": {
+                    "fetch": "https://android.googlesource.com/",
+                    "name": "aosp",
+                    "review": "https://android.googlesource.com/"
+                },
+                "revision": "0c7499e90d3c703adc5fdaa1dd22ec4c01f29657"
+            },
+            {
+                "name": "platform/external/compiler-rt",
+                "path": "external/compiler-rt",
+                "remote": {
+                    "fetch": "https://android.googlesource.com/",
+                    "name": "aosp",
+                    "review": "https://android.googlesource.com/"
+                },
+                "revision": "fca7d4641819e50d89374a1dadb615bd8991ebf4"
+            },
+            {
+                "name": "platform/system/libufdt",
+                "path": "external/libufdt",
+                "remote": {
+                    "fetch": "https://android.googlesource.com/",
+                    "name": "aosp",
+                    "review": "https://android.googlesource.com/"
+                },
+                "revision": "9b006d4860ff3405583dc4c2bf58453ed54c15b1"
+            },
+            {
+                "name": "platform/external/open-dice",
+                "path": "external/open-dice",
+                "remote": {
+                    "fetch": "https://android.googlesource.com/",
+                    "name": "aosp",
+                    "review": "https://android.googlesource.com/"
+                },
+                "revision": "48faf9f563e574884ac12ffd849fb9712044b494"
+            },
+            {
+                "name": "platform/external/elfutils",
+                "path": "external/elfutils",
+                "remote": {
+                    "fetch": "https://android.googlesource.com/",
+                    "name": "aosp",
+                    "review": "https://android.googlesource.com/"
+                },
+                "revision": "18392b96e307fce48a9b2854fac27a58013dc199"
+            },
+            {
+                "name": "platform/external/googletest",
+                "path": "external/googletest",
+                "remote": {
+                    "fetch": "https://android.googlesource.com/",
+                    "name": "aosp",
+                    "review": "https://android.googlesource.com/"
+                },
+                "revision": "b400621859b51abd67be3aef3386e720841e30ac"
+            },
+            {
+                "name": "platform/external/mtools",
+                "path": "external/mtools",
+                "remote": {
+                    "fetch": "https://android.googlesource.com/",
+                    "name": "aosp",
+                    "review": "https://android.googlesource.com/"
+                },
+                "revision": "f8b0c55d92741eae113cdf2177e49f53f0bd3fb5"
+            },
+            {
+                "name": "platform/external/rust/android-crates-io",
+                "path": "external/rust/android-crates-io",
+                "remote": {
+                    "fetch": "https://android.googlesource.com/",
+                    "name": "aosp",
+                    "review": "https://android.googlesource.com/"
+                },
+                "revision": "6d25dfba2c7f9c91805f4a783bce9d7ab283f8c5"
+            },
+            {
+                "cloneDepth": "1",
+                "destBranch": "gbl-android17",
+                "name": "platform/prebuilts/fuchsia_sdk",
+                "path": "prebuilts/fuchsia_sdk",
+                "remote": {
+                    "fetch": "https://android.googlesource.com/",
+                    "name": "aosp",
+                    "review": "https://android.googlesource.com/"
+                },
+                "revision": "35c2e878b0c3af33eb7bf769c9f8ecebc54e26ef",
+                "upstream": "gbl-android17"
+            },
+            {
+                "cloneDepth": "1",
+                "name": "device/google/cuttlefish_vmm",
+                "path": "prebuilts/vmm",
+                "remote": {
+                    "fetch": "https://android.googlesource.com/",
+                    "name": "aosp",
+                    "review": "https://android.googlesource.com/"
+                },
+                "revision": "a16b575ccd825ed941865e7223dbad10b28956a0"
+            },
+            {
+                "cloneDepth": "1",
+                "name": "platform/prebuilts/gcc/linux-x86/aarch64/aarch64-linux-android-4.9",
+                "path": "prebuilts/gcc/linux-x86/aarch64/aarch64-linux-android-4.9",
+                "remote": {
+                    "fetch": "https://android.googlesource.com/",
+                    "name": "aosp",
+                    "review": "https://android.googlesource.com/"
+                },
+                "revision": "083aa5efe67a40d8c300bfd02293659341975042"
+            },
+            {
+                "cloneDepth": "1",
+                "name": "platform/prebuilts/gcc/linux-x86/x86/x86_64-linux-android-4.9",
+                "path": "prebuilts/gcc/linux-x86/x86/x86_64-linux-android-4.9",
+                "remote": {
+                    "fetch": "https://android.googlesource.com/",
+                    "name": "aosp",
+                    "review": "https://android.googlesource.com/"
+                },
+                "revision": "317f01f3deebab8f1e0630e7bd905209e1e4e6b6"
+            },
+            {
+                "destBranch": "u-boot-android17",
+                "name": "platform/external/u-boot",
+                "path": "u-boot",
+                "remote": {
+                    "fetch": "https://android.googlesource.com/",
+                    "name": "aosp",
+                    "review": "https://android.googlesource.com/"
+                },
+                "revision": "adffd291a17b6c017e73fc6075b91044834f4a26",
+                "upstream": "u-boot-android17"
+            },
+            {
+                "name": "kernel/manifest",
+                "path": "kernel/manifest",
+                "remote": {
+                    "fetch": "https://android.googlesource.com/"
+                },
+                "revision": "185b2ff342beef9dfffee0de2cb4a02df3b34370"
+            }
+        ],
+        "remotes": [
+            {
+                "fetch": "https://android.googlesource.com/",
+                "name": "aosp",
+                "review": "https://android.googlesource.com/"
+            }
+        ],
+        "superproject": {
+            "name": "kernel/superproject",
+            "remote": {
+                "fetch": "https://android.googlesource.com/",
+                "name": "aosp",
+                "review": "https://android.googlesource.com/"
+            },
+            "revision": "51c9f75cbd46020ff28f5b4dde82818e46db8fb5"
+        }
+    },
+    "platform": "linux",
+    "proof_build": false,
+    "repo-dict": {
+        "device/google/cuttlefish_vmm": "a16b575ccd825ed941865e7223dbad10b28956a0",
+        "kernel/build": "bf78447c9576788f371ca4f89d49f74f66f937c2",
+        "kernel/common": "73d8f0bd19e0c36dd78e50f6a9ed4d42a91b49fe",
+        "kernel/common-modules/trusty": "f02f025a3bb78186927c184981a30d88106135c8",
+        "kernel/common-modules/virtual-device": "6c4ec5627a4fe7f8ffe53e5fb53c4fcf4793e86e",
+        "kernel/common-modules/wonder": "a65d973890da3140cda12b1a3c7e64bebc702d1b",
+        "kernel/devices/google/raviole": "a40488880d90f354ea095fcc0547a391e8cc0998",
+        "kernel/manifest": "185b2ff342beef9dfffee0de2cb4a02df3b34370",
+        "kernel/prebuilts/build-tools": "484fbc79adb06e140839221736e08bd5939db17e",
+        "platform/bootable/libbootloader": "2bc6eaf6d4ee36ce3872f1df6f241297250fe3cc",
+        "platform/external/argp-standalone": "29ae3b2a652d911463989a0274581553ae210bec",
+        "platform/external/arm-trusted-firmware": "927547008fb6ce6b61d3a9820f102089d391aff2",
+        "platform/external/avb": "514f55780226bd2832b13442e7d59966153c1283",
+        "platform/external/bazel-contrib-bazel_features": "b0305957ee55fc3c2401ec3f2fe476276e350904",
+        "platform/external/bazel-contrib-rules_devicetree": "1664374016a47b392b1a16df5d460479975c3998",
+        "platform/external/bazel-contrib-supply-chain": "23bc331c0a9874dad8a49bcf4fc518613f64c3e1",
+        "platform/external/bazel-skylib": "dd13671f0fd8fb53f513e03d56e037a0d88a114f",
+        "platform/external/bazelbuild-bazel-central-registry": "37c7fdc1ef273e518f1ded9495c5fc3afc2dabe9",
+        "platform/external/bazelbuild-platforms": "3898a9b2e50a74bfb160dc4f0bf1272ec069ec4a",
+        "platform/external/bazelbuild-rules_cc": "404dee97d87af768861d6132d50ff2d05764a330",
+        "platform/external/bazelbuild-rules_license": "299fc8d0c4b73b8b02a13e85bb147a1cc68d54e2",
+        "platform/external/bazelbuild-rules_pkg": "dfa24037af2af74ccbe49c71239bf3e1f57e165c",
+        "platform/external/bazelbuild-rules_python": "69d171976d1e64086fc4eaedea0742acf2b431ac",
+        "platform/external/bazelbuild-rules_rust": "4d485a2924e0fe6d4f6e476fbab76b5dd6d70428",
+        "platform/external/bazelbuild-rules_shell": "c4e9ac5cc4bcaf43c98deade100a1ab2651ead35",
+        "platform/external/boringssl": "0c7499e90d3c703adc5fdaa1dd22ec4c01f29657",
+        "platform/external/compiler-rt": "fca7d4641819e50d89374a1dadb615bd8991ebf4",
+        "platform/external/dtc": "b1b38550eb3c0df409295aa93560356e12c7fb7d",
+        "platform/external/dwarves": "d884153887ce06fec729061016f7a0b412f08fc6",
+        "platform/external/elfutils": "18392b96e307fce48a9b2854fac27a58013dc199",
+        "platform/external/googletest": "b400621859b51abd67be3aef3386e720841e30ac",
+        "platform/external/kmod": "720e028e1c864ccfb61b2befad2c38f3f511cf86",
+        "platform/external/libcap": "6c0cfcad103ffa9fa0feb570644ac925b7ae944c",
+        "platform/external/libcap-ng": "1ee5524f0bfcbbf9c6e4bc7c6aa2181e902f5d79",
+        "platform/external/ltp": "d2b476ccef156479e0077c1f3b4503b6be46e9ba",
+        "platform/external/lz4": "1370096b77602666f8e1f2550aaa489b6867939a",
+        "platform/external/mtools": "f8b0c55d92741eae113cdf2177e49f53f0bd3fb5",
+        "platform/external/obstack": "d4e6bd505ba5868e89d00cf1613f1629e31c15cb",
+        "platform/external/open-dice": "48faf9f563e574884ac12ffd849fb9712044b494",
+        "platform/external/pigz": "9bc9fa17d499ddde88b77820f6d063e16c0cdd42",
+        "platform/external/python/absl-py": "a63f315f9cc96721e6b78e2ca93a562d9ee913a3",
+        "platform/external/rust/android-crates-io": "6d25dfba2c7f9c91805f4a783bce9d7ab283f8c5",
+        "platform/external/toybox": "7c1c6410fe50cd5b5b1c1d4690a43b15ad80df86",
+        "platform/external/u-boot": "adffd291a17b6c017e73fc6075b91044834f4a26",
+        "platform/external/virtio-media": "c8d880c2ac0aa5bbf309cf64d61d3852f99e2b25",
+        "platform/external/zlib": "ba77121a327c13eb7a446cde5997df1453a87355",
+        "platform/external/zopfli": "a2eb9ba9578db4a4a0c86234483f13d9cd3ce93b",
+        "platform/external/zstd": "b000196fb5a7988dd038b4b856ab6be0f91c1f9e",
+        "platform/prebuilts/build-tools": "e25d4821f50af3f6e0b87d7751dfd27037445fe5",
+        "platform/prebuilts/clang-tools": "4155cb466dcd9b53c6f873829c53aa6f905449dd",
+        "platform/prebuilts/clang/host/linux-x86": "663361308e09e4dc3c3b9c5f97c19f9c61e8a0ac",
+        "platform/prebuilts/fuchsia_sdk": "35c2e878b0c3af33eb7bf769c9f8ecebc54e26ef",
+        "platform/prebuilts/gcc/linux-x86/aarch64/aarch64-linux-android-4.9": "083aa5efe67a40d8c300bfd02293659341975042",
+        "platform/prebuilts/gcc/linux-x86/host/x86_64-linux-glibc2.17-4.8": "b1d5a0acb5df6aed7db41faedd5ff06496df6141",
+        "platform/prebuilts/gcc/linux-x86/x86/x86_64-linux-android-4.9": "317f01f3deebab8f1e0630e7bd905209e1e4e6b6",
+        "platform/prebuilts/jdk/jdk11": "b43dc974b874d58e939c51c774276d3ed173e4e1",
+        "platform/prebuilts/rust-toolchain/linux-x86": "a04f70c5179f23eff11c58cb480acee4afb1334b",
+        "platform/system/libufdt": "9b006d4860ff3405583dc4c2bf58453ed54c15b1",
+        "toolchain/prebuilts/ndk/r27": "86613fbdf16e5d1528ea2015d8ee00c29cc747ae"
+    },
+    "repo-init-branch": "common-android17-6.18-2026-06",
+    "repo-manifest": "kernel/manifest",
+    "repo_manifest_file": "default.xml",
+    "reset_image_build": false,
+    "src_ctrl": "repo",
+    "sync_finish_time": 1787827372.1475341,
+    "sync_start_time": 1787827359.1266048,
+    "sync_succeed": 1,
+    "target": {
+        "apiary_target": "kernel_aarch64",
+        "dir_list": [
+            "ci_target_mapping.json",
+            "libarc4.ko",
+            "can-dev.ko",
+            "usbnet.ko",
+            "of_kunit_helpers.ko",
+            "ax88179_178a.ko",
+            "wwan.ko",
+            "slcan.ko",
+            "vmlinux.symvers",
+            "hid-uclogic-test.ko",
+            "system_dlkm.flatten.modules.load",
+            "l2tp_ppp.ko",
+            "thunderbolt.ko",
+            "crc-ccitt.ko",
+            "cdc_ether.ko",
+            "virtio_console.ko",
+            "soc-topology-test.ko",
+            "ieee802154_6lowpan.ko",
+            "system_dlkm.flatten.ext4.img",
+            "kernel-headers.tar.gz",
+            "binder_alloc_kunit.ko",
+            "kunit-example-test.ko",
+            "btqca.ko",
+            "boot-img.tar.gz",
+            "system_dlkm.erofs.img",
+            "nfc.ko",
+            "gnss.ko",
+            "ieee802154.ko",
+            "cctrng.ko",
+            "asix.ko",
+            "6lowpan.ko",
+            "boot-lzma.img",
+            "usbmon.ko",
+            "ext4-inode-test.ko",
+            "clk_kunit_helpers.ko",
+            "kunit.ko",
+            "virtio_pci.ko",
+            "applied.prop",
+            "boot-zst.img",
+            "can-gw.ko",
+            "virtio_blk.ko",
+            "platform-test.ko",
+            "vcan.ko",
+            "pps_core.ko",
+            "kernel_aarch64_filegroup_decl.tar.gz",
+            "virtio_pci_legacy_dev.ko",
+            "boot.img",
+            "can-bcm.ko",
+            "tipc_diag.ko",
+            "hidp.ko",
+            "zram.ko",
+            "nhc_mobility.ko",
+            "l2tp_core.ko",
+            "regmap-ram.ko",
+            "regmap-kunit.ko",
+            "gzvm.ko",
+            "open-dice.ko",
+            "ieee802154_socket.ko",
+            "nhc_routing.ko",
+            "gki_certification_tools.tar.gz",
+            "virtio_pci_modern_dev.ko",
+            "Image",
+            "constants.scl",
+            "kunit-test.ko",
+            "clk-test.ko",
+            "ppp_mppe.ko",
+            "dwc_pcie_pmu.ko",
+            "kernel_sbom.spdx.json",
+            "pppox.ko",
+            "test_rtc_lib.ko",
+            "cdc_eem.ko",
+            "9pnet_fd.ko",
+            "bsd_comp.ko",
+            "system_dlkm.modules.blocklist",
+            "abi.stg",
+            "pwrseq-core.ko",
+            "r8152.ko",
+            "rfkill.ko",
+            "can.ko",
+            "macsec.ko",
+            "test_mappings.zip",
+            "nhc_dest.ko",
+            "Image.zst",
+            "ppp_generic.ko",
+            "system_dlkm_staging_archive.tar.gz",
+            "system_dlkm.ext4.img",
+            "virtio_balloon.ko",
+            "modules.builtin.modinfo",
+            "manifest_16191870.xml",
+            "pptp.ko",
+            "repo.prop",
+            "regmap-raw-ram.ko",
+            "btbcm.ko",
+            "soc-utils-test.ko",
+            "can-raw.ko",
+            "Image.lz4",
+            "vmw_vsock_virtio_transport.ko",
+            "clk-gate_test.ko",
+            "ftdi_sio.ko",
+            "boot-lz4.img",
+            "hci_uart.ko",
+            "time_test.ko",
+            "abi-full.stg",
+            "Image.lzma",
+            "ptp.ko",
+            "nhc_udp.ko",
+            "kernel-uapi-headers.tar.gz",
+            "vmlinux",
+            "9pnet.ko",
+            "rtl8150.ko",
+            "tests.zip",
+            "aqc111.ko",
+            "cdc_ncm.ko",
+            "rust_binder.ko",
+            "mii.ko",
+            "kernel_aarch64_ddk_headers_archive.tar.gz",
+            "System.map",
+            "boot-gz.img",
+            "nhc_hop.ko",
+            "cdc-acm.ko",
+            "tipc.ko",
+            "usbserial.ko",
+            "fat_test.ko",
+            "rfcomm.ko",
+            "r8153_ecm.ko",
+            "init_ddk.zip",
+            "dev_addr_lists_test.ko",
+            "system_dlkm.flatten.erofs.img",
+            "kernel_aarch64_Module.symvers",
+            "unstripped_modules.tar.gz",
+            "kernel_aarch64_kmi_symbol_list_violations_checked",
+            "iio-test-format.ko",
+            "zsmalloc.ko",
+            "kmi_symbol_list_strict_mode_checked",
+            "modules.builtin",
+            "mac802154.ko",
+            "bluetooth.ko",
+            "input_test.ko",
+            "git_message.txt",
+            "nhc_fragment.ko",
+            "system_dlkm.modules.load",
+            "abi_symbollist.raw",
+            "Image.gz",
+            "kheaders.ko",
+            "multiple.intoto.jsonl",
+            "nhc_ipv6.ko",
+            "ppp_deflate.ko",
+            "vcpu_stall_detector.ko",
+            "kernel_aarch64_dot_config",
+            "abi_symbollist",
+            "gki-info.txt",
+            "netfs.ko",
+            "btsdio.ko",
+            "slhc.ko",
+            "8021q.ko",
+            "abi_stgdiff/abi.report.small",
+            "abi_stgdiff/abi.report.plain",
+            "abi_stgdiff/abi.report.viz",
+            "abi_stgdiff/abi.report.flat",
+            "abi_stgdiff/abi.report.short",
+            "logs/init_build_config.textproto",
+            "logs/execute_build_config.textproto",
+            "logs/buildbot_trace.trace",
+            "logs/git_metrics.textproto",
+            "logs/build_tee_error.log",
+            "logs/STARTED",
+            "logs/command.profile.json",
+            "logs/SUCCEEDED",
+            "logs/git.log",
+            "logs/execute_build_result.textproto",
+            "logs/git_thread.log",
+            "logs/build.log",
+            "logs/resource_utilization/cpu_time.log",
+            "logs/resource_utilization/memory_usage.log",
+            "logs/resource_utilization/memory_usage.json",
+            "logs/resource_utilization/disk_usage.log",
+            "logs/resource_utilization/cpu_time.json",
+            "logs/resource_utilization/disk_usage.json",
+            "logs/resource_utilization/cpu_usage.log",
+            "logs/resource_utilization/cpu_usage.json",
+            "BUILD_INFO"
+        ],
+        "dist-dir": "/buildbot/dist_dirs/aosp_kernel-common-android17-6.18-2026-06-linux-kernel_aarch64/16191870",
+        "name": "kernel_aarch64",
+        "rules": [
+            [
+                "tools/bazel build --jobs=%cpu% --keep_going --make_jobs=%cpu% --make_keep_going --repo_manifest=$PWD:%dist_dir%/manifest_%bid%.xml --config=android_ci --profile=%dist_dir%/logs/command.profile.json --experimental_profile_include_target_label --config=silent //common:kernel_aarch64_abi_dist //common:kernel_aarch64_tests //common/bazel/test && tools/bazel run --jobs=%cpu% --keep_going --make_jobs=%cpu% --make_keep_going --repo_manifest=$PWD:%dist_dir%/manifest_%bid%.xml --config=android_ci --config=silent //common:kernel_aarch64_abi_dist -- --destdir=%dist_dir% && ( tools/bazel test --jobs=%cpu% --keep_going --make_jobs=%cpu% --make_keep_going --repo_manifest=$PWD:%dist_dir%/manifest_%bid%.xml --config=android_ci --build_metadata=\"ab_build_id=%bid%\" --build_metadata=\"ab_target=%target%\" --build_metadata=\"test_definition_name=kernel/kleaf/kernel_aarch64_tests\" --config=silent //common:kernel_aarch64_tests //common/bazel/test  || [[ \"$?\" == \"3\" ]] )",
+                "build.log",
+                true,
+                false
+            ]
+        ],
+        "storage_path": "/bigstore/android-build/builds/aosp_kernel-common-android17-6.18-2026-06-linux-kernel_aarch64/16191870/ebd098c1a5103a3168c8ef149ade0aebf0225849da5433d78ca3a8f359004c27/1",
+        "target_finish_time": 1787827956.1847684,
+        "target_start_time": 1787827373.0370996,
+        "target_status": 1
+    },
+    "trident_usage": {
+        "external_disk_no_space": false,
+        "trident_used": false
+    },
+    "use_goma": false,
+    "worknode": {
+        "containerId": "L34800030174875826",
+        "creationTimeMillis": "1787827257153",
+        "currentAttempt": {
+            "attemptId": "YuHnfNJgTeaQ+oXf8tqpJg==",
+            "progressMessages": [
+                {
+                    "displayMessage": "Build 16191870 for node L34800030174875826:N57300031070931852 has been inserted",
+                    "messageString": "Build 16191870 for node L34800030174875826:N57300031070931852 has been inserted",
+                    "timeMillis": "1787827277085"
+                }
+            ],
+            "startTimeMillis": "1787827258595"
+        },
+        "heartbeatTimeMillis": "172800000",
+        "id": "L34800030174875826:N57300031070931852",
+        "inputEdges": [
+            {
+                "neighborId": "L34800030174875826:N84900031070931849"
+            }
+        ],
+        "isFinal": false,
+        "lastUpdatedMillis": "1787827277171",
+        "nodeClass": "postsubmit",
+        "retryStatus": {
+            "maximumRetries": 4,
+            "retryCount": 0
+        },
+        "revision": "7IEGlRIBussKYktlnFvYBQ==",
+        "status": "scheduled",
+        "statusHistorys": [
+            {
+                "status": "created",
+                "timestampMillis": "1787827257153"
+            },
+            {
+                "status": "pending",
+                "timestampMillis": "1787827257506"
+            },
+            {
+                "status": "scheduled",
+                "timestampMillis": "1787827258595"
+            }
+        ],
+        "workExecutorType": "submittedBuild",
+        "workParameters": {
+            "submittedBuild": {
+                "branch": "aosp_kernel-common-android17-6.18-2026-06",
+                "branchConfig": {
+                    "sloTier": "bestEffort"
+                },
+                "buildId": "16191870",
+                "gerritPollerTimestamp": "1787827085418",
+                "manuallyTriggered": false,
+                "syncTimeoutSecond": 2700,
+                "target": {
+                    "buildCommands": [
+                        "tools/bazel build --jobs=%cpu% --keep_going --make_jobs=%cpu% --make_keep_going --repo_manifest=$PWD:%dist_dir%/manifest_%bid%.xml --config=android_ci --profile=%dist_dir%/logs/command.profile.json --experimental_profile_include_target_label --config=silent //common:kernel_aarch64_abi_dist //common:kernel_aarch64_tests //common/bazel/test && tools/bazel run --jobs=%cpu% --keep_going --make_jobs=%cpu% --make_keep_going --repo_manifest=$PWD:%dist_dir%/manifest_%bid%.xml --config=android_ci --config=silent //common:kernel_aarch64_abi_dist -- --destdir=%dist_dir% && ( tools/bazel test --jobs=%cpu% --keep_going --make_jobs=%cpu% --make_keep_going --repo_manifest=$PWD:%dist_dir%/manifest_%bid%.xml --config=android_ci --build_metadata=\"ab_build_id=%bid%\" --build_metadata=\"ab_target=%target%\" --build_metadata=\"test_definition_name=kernel/kleaf/kernel_aarch64_tests\" --config=silent //common:kernel_aarch64_tests //common/bazel/test  || [[ \"$?\" == \"3\" ]] )"
+                    ],
+                    "buildPlatform": "linux",
+                    "disabled": false,
+                    "dockerInfo": {
+                        "dockerRepo": "us-docker.pkg.dev/android-build-fleet-docker/android-build-docker-2404/buildbot-docker-image-2404",
+                        "tag": "prod"
+                    },
+                    "enableReleaseBuildChaining": false,
+                    "flashstation": {
+                        "enabled": true
+                    },
+                    "incrementalBuild": false,
+                    "launchcontrolName": "kernel_aarch64",
+                    "name": "kernel_aarch64",
+                    "platformVersion": "docker",
+                    "priority": "high",
+                    "product": "kernel_aarch64",
+                    "provenanceInfo": {
+                        "bbcpDepotContextCl": 913888842,
+                        "bbcpFileApiPath": "/google_built/overlay/latest/busytown/google3/wireless/android/launchcontrol/config/branch_config.asciipb",
+                        "branchConfigPath": "google3/wireless/android/launchcontrol/config/branch_config.asciipb"
+                    },
+                    "rbeSupported": true,
+                    "releaseBranch": false,
+                    "target": "kernel_aarch64"
+                }
+            }
+        },
+        "workerId": "buildassembler_buildnotifier_workers"
+    }
+}
