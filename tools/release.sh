@@ -35,8 +35,10 @@ if [ -f gradlew.bat ] && [ "${OS:-}" = "Windows_NT" ]; then ./gradlew.bat -q :ap
 apk="$app/app/build/outputs/apk/debug/app-debug.apk"
 
 # An APK with termux-va inside needs its license next to the binaries (bundled by the build).
-if unzip -l "$apk" | grep -q 'assets/termux-va$'; then
-	unzip -l "$apk" | grep -q 'assets/termux-va-LICENSE.txt' || { echo "termux-va bundled without its license" >&2; exit 1; }
+# The listing is read once: `unzip | grep -q` fails under pipefail when grep exits early.
+listing=$(unzip -l "$apk")
+if grep -q 'assets/termux-va$' <<<"$listing"; then
+	grep -q 'assets/termux-va-LICENSE.txt' <<<"$listing" || { echo "termux-va bundled without its license" >&2; exit 1; }
 	with_tva=yes
 else
 	with_tva=no

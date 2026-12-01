@@ -11,8 +11,8 @@ android {
         applicationId = 'nl.tflabs.prepare_desktop_modus'
         minSdk = 31
         targetSdk = 36
-        versionCode = 2
-        versionName = '2.0'
+        versionCode = 3
+        versionName = '2.0.1'
     }
 
     // Bundle the chroot control script straight from the repo's chroot/ folder (single source),
