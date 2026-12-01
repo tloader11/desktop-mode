@@ -146,3 +146,21 @@ top 40 px of the X screen (for example JetBrains' own window header with its men
 Fullscreen tasks of packages in `persist.sys.monitorcaption.nocaption` (comma-separated, default
 `com.termux.x11`, `-` = none) get no title bar. A restored (floating) Termux:X11 window still gets one.
 SystemUI-side only: a SystemUI restart applies it.
+
+## Keyboard covers the text field after a reopen (v1.8, system_server)
+
+On HyperOS 4 / Android 17, after the keyboard was closed with a back-swipe and reopened, the app
+(WhatsApp, for example) got the keyboard insets only about 3 s later, when HyperOS dropped the
+refresh rate, or much later while typing. Until then the text field stayed behind the keyboard.
+This happens with stock code: disabling HyperDesktop or this module made no difference.
+
+Cause: on the reshow, `InsetsSourceProvider.updateControlForTarget` creates a new IME leash
+(`mIsLeashInitialized=false`). The control is sent once a runnable from
+`InsetsStateController.notifyPendingInsetsControlChanged` sees that leash's id, but the runnable
+works on a copy of the ids made when it was posted. When it was posted before the new leash existed,
+nothing is sent and nothing posts a new runnable until the next unrelated `notifyControlChanged`.
+
+Fix: after `ImeInsetsSourceProvider.updateControlForTarget`, if the control's leash isn't initialized,
+the module posts one `notifyControlChanged(target, provider)` on the window manager thread (under
+the global lock, only if the control is still the same and still not initialized). Off switch,
+read on every call: `setprop persist.sys.monitorcaption.noimefix 1`.

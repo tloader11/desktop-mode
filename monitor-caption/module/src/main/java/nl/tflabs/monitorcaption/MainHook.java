@@ -160,6 +160,7 @@ public class MainHook implements IXposedHookLoadPackage {
         log("system_server: rollback loop fix hooked " + hooks.size() + " method(s)");
         hookNavWindow(classLoader);
         hookServerCornerRadii(classLoader);
+        hookImeLeashRace(classLoader);
         hookKeyCapture(classLoader);
     }
 
@@ -379,6 +380,73 @@ public class MainHook implements IXposedHookLoadPackage {
             }
         });
         log("system_server: nav window fix hooked " + hooks.size() + " method(s)");
+    }
+
+    private static volatile int imeNudges;
+
+    /**
+     * system_server: the keyboard sometimes covers the app's text field for seconds after it is
+     * reopened (seen in WhatsApp after a back-swipe closed it).
+     *
+     * <p>On a reshow, {@code InsetsSourceProvider.updateControlForTarget} creates a new animation
+     * leash for the IME, sets {@code mIsLeashInitialized = false} and records the leash's id with
+     * {@code InsetsStateController.notifySurfaceTransactionReady}. The control is only sent to the
+     * app once a runnable from {@code notifyPendingInsetsControlChanged} (run after the next
+     * prepareSurfaces) sees that id. That runnable works on a copy of the ids made when it was
+     * posted; when it was posted before the new leash existed, the id doesn't match, the IME stays
+     * pending and no new runnable is posted. The app then gets the keyboard insets only at the next
+     * unrelated {@code notifyControlChanged}, for example when HyperOS drops the refresh rate about
+     * 3 s after the last touch, or much later while the user keeps typing.
+     *
+     * <p>Fix: when the IME's {@code updateControlForTarget} leaves a control whose leash isn't
+     * initialized, post one {@code notifyControlChanged} for it on the window manager thread. That
+     * posts a fresh runnable whose copy includes the new id. Off switch, checked on every call:
+     * {@code setprop persist.sys.monitorcaption.noimefix 1}.
+     */
+    private static void hookImeLeashRace(ClassLoader classLoader) {
+        Class<?> ime = XposedHelpers.findClassIfExists("com.android.server.wm.ImeInsetsSourceProvider", classLoader);
+        if (ime == null) {
+            log("system_server: ImeInsetsSourceProvider not found, IME leash fix not installed");
+            return;
+        }
+        Set<?> hooks = XposedBridge.hookAllMethods(ime, "updateControlForTarget", new XC_MethodHook() {
+            @Override
+            protected void afterHookedMethod(MethodHookParam param) {
+                try {
+                    if (prop("persist.sys.monitorcaption.noimefix")) return;
+                    final Object provider = param.thisObject;
+                    final Object control = XposedHelpers.getObjectField(provider, "mControl");
+                    final Object target = XposedHelpers.getObjectField(provider, "mControlTarget");
+                    if (control == null || target == null) return;
+                    if (XposedHelpers.getBooleanField(provider, "mIsLeashInitialized")) return;
+                    Object displayContent = XposedHelpers.getObjectField(provider, "mDisplayContent");
+                    final Object wms = XposedHelpers.getObjectField(displayContent, "mWmService");
+                    android.os.Handler h = (android.os.Handler) XposedHelpers.getObjectField(wms, "mH");
+                    h.post(() -> {
+                        try {
+                            Object lock = XposedHelpers.getObjectField(wms, "mGlobalLock");
+                            synchronized (lock) {
+                                // Only if nothing else has sent this control in the meantime.
+                                if (XposedHelpers.getObjectField(provider, "mControl") != control) return;
+                                if (XposedHelpers.getObjectField(provider, "mControlTarget") != target) return;
+                                if (XposedHelpers.getBooleanField(provider, "mIsLeashInitialized")) return;
+                                Object state = XposedHelpers.getObjectField(provider, "mStateController");
+                                XposedHelpers.callMethod(state, "notifyControlChanged", target, provider);
+                            }
+                            int n = ++imeNudges;
+                            if (n <= 3 || n % 100 == 0) {
+                                log("system_server: re-sent IME control with its new leash (" + n + "x)");
+                            }
+                        } catch (Throwable t) {
+                            log("system_server: IME leash fix failed, leaving it alone: " + t);
+                        }
+                    });
+                } catch (Throwable t) {
+                    log("system_server: IME leash check failed, leaving it alone: " + t);
+                }
+            }
+        });
+        log("system_server: IME leash fix hooked " + hooks.size() + " method(s)");
     }
 
     private static boolean isExternal(Context c, int displayId) {
